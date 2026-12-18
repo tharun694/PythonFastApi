@@ -15,7 +15,7 @@ products=[
 ]
 @app.get("/products")
 def allproducts():
-    return products.remove
+    return products
 
 @app.get("/product/{id}")
 def get_product(id:int):
@@ -33,10 +33,11 @@ def update_product(id:int,name:str):
     return  "product  details updated sucessfully"   
 
 @app.delete("/item/{id}")
-def delete_product(id:int):
+def delete_product(id: int):
     for product in products:
             if product.id==id:
-                products.remove(id)
+                products.remove(product)
+                break                
     return  "product  details deleted sucessfully" 
 
 @app.post("/product")

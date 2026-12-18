@@ -1,5 +1,6 @@
+from pydantic import BaseModel
 
-class Product():
+class Product(BaseModel):
     id:int
     name:str
     age:int

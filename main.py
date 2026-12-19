@@ -22,8 +22,6 @@ def get_product(id:int):
     for product in products:
         if product.id == id:
             return product
-    return "Product not found"
-
 
 @app.put("/product/{id}/{name}")
 def update_product(id:int,name:str):

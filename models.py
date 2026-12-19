@@ -6,8 +6,8 @@ class Product(BaseModel):
     age:int
     mark:int
 
-    def __init__(self,id,name,age,mark):
-      self.id=id
-      self.name=name
-      self.age=age
-      self.mark=mark
+    # def __init__(self,id,name,age,mark):
+    #   self.id=id
+    #   self.name=name
+    #   self.age=age
+    #   self.mark=mark

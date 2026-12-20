@@ -8,8 +8,7 @@ def greet():
     return "welcome to project"
 
 products=[
-     Product(id=1,name='tharun',age=23,mark=90),
-    Product(id=2,name='arun',age=23,mark=80),
+    
     Product(id=3,name='varun',age=23,mark=80),
     Product(id=5,name='karma',age=23,mark=80)
 ]

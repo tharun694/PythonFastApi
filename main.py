@@ -22,20 +22,23 @@ def get_product(id:int):
         if product.id == id:
             return product
 
-@app.put("/product/{id}/{name}")
-def update_product(id:int,name:str):
-    for product in products:
-        if product.id==id:
-            product.name=name
-    return  "product  details updated sucessfully"   
+@app.put("/product/{id}")
+def update_product(id:int,item:Product):
+    for i in range(len(products)):
+        if products[i].id==id:
+            products[i]=item
+            return  "product  details updated sucessfully"
+
+    return  "product not found"
 
 @app.delete("/item/{id}")
 def delete_product(id: int):
     for product in products:
             if product.id==id:
                 products.remove(product)
-                break                
-    return  "product  details deleted sucessfully" 
+                return "product  details deleted sucessfully"
+        return "Product not found"
+
 
 @app.post("/product")
 def add_product(product:Product):

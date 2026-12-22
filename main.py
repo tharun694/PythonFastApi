@@ -1,8 +1,11 @@
 
 from fastapi import FastAPI
 from models import Product
+from databaseConfig import session,engine
+import database_models
 app=FastAPI()
 
+database_models.Base.metadata.create_all(bind=engine)
 @app.get("/message")
 def greet():
     return "welcome to project"
@@ -14,6 +17,8 @@ products=[
 ]
 @app.get("/products")
 def allproducts():
+    db=session()
+    
     return products
 
 @app.get("/product/{id}")
@@ -37,7 +42,7 @@ def delete_product(id: int):
             if product.id==id:
                 products.remove(product)
                 return "product  details deleted sucessfully"
-        return "Product not found"
+    return "Product not found"
 
 
 @app.post("/product")

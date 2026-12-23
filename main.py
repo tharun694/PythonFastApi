@@ -1,11 +1,13 @@
 
 from fastapi import FastAPI
 from models import Product
-from databaseConfig import session,engine
-import database_models
+from databaseConfig import session,engine 
+import Product as ProductTable
+import models
 app=FastAPI()
 
-database_models.Base.metadata.create_all(bind=engine)
+ProductTable.Base.metadata.create_all(bind=engine)
+
 @app.get("/message")
 def greet():
     return "welcome to project"
@@ -15,6 +17,14 @@ products=[
     Product(id=3,name='varun',age=23,mark=80),
     Product(id=5,name='karma',age=23,mark=80)
 ]
+def init_db():
+    db=session()
+    for product in products:
+        db.add(ProductTable.Product(**product.model_dump()))
+    db.commit()
+
+init_db()  
+
 @app.get("/products")
 def allproducts():
     db=session()

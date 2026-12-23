@@ -1,8 +1,15 @@
 
 
 
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine,URL
 from sqlalchemy.orm import sessionmaker
-db_url="postgresql://postgres:post@123@localhost:5432/crud"
+db_url=URL.create(
+    "postgresql+psycopg2",
+    username="postgres",
+    password="post@123",
+    host="localhost",
+    port=5432,
+    database="crud"
+)
 engine=create_engine(db_url)
-sessionlocal=sessionmaker(autocommit=False, autoflush=False,bind=engine)
+session=sessionmaker(autocommit=False, autoflush=False,bind=engine)

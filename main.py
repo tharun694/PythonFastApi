@@ -19,7 +19,10 @@ products=[
 ]
 def init_db():
     db=session()
-    for product in products:
+
+    count=db.query(ProductTable.Product).count
+    if count==0:   
+     for product in products:
         db.add(ProductTable.Product(**product.model_dump()))
     db.commit()
 

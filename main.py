@@ -3,6 +3,7 @@ from fastapi import FastAPI
 from models import Product
 from databaseConfig import session,engine 
 import Product as ProductTable
+from sqlalchemy.orm import Session,Depends
 import models
 app=FastAPI()
 
@@ -19,18 +20,23 @@ products=[
 ]
 def init_db():
     db=session()
-
     count=db.query(ProductTable.Product).count
-    if count==0:   
+    if count==0:
      for product in products:
         db.add(ProductTable.Product(**product.model_dump()))
-    db.commit()
+     db.commit()
 
-init_db()  
+init_db() 
+def get_db():
+    db=session()
+    try:
+        yield db
+    finally:
+        db.close() 
 
 @app.get("/products")
-def allproducts():
-    db=session()
+def allproducts(db:session ):
+    db=session
     
     return products
 
